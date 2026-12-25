@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECNF MULTISERVICES SARL | Forage, BTP, construction et électricité à Korhogo</title>
+  <meta name="description" content="ECNF MULTISERVICES SARL, Établissement Coulibaly Nouh et Fils, situé à Dyégbè, Korhogo en Côte d'Ivoire. Découvrez nos domaines d'activité : forage, BTP, construction et électricité.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#123d66">
+  <style>
+    :root{
+      --blue:#123d66;
+      --orange:#ef8427;
+      --ink:#172536;
+      --muted:#627184;
+      --pale:#f3f7fb;
+      --danger:#c0392b;
+      --success:#1e8449;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6}
+    a{color:inherit}
+    .wrap{width:min(1100px,92%);margin:auto}
+
+    /* Header */
+    header{background:#fff;border-bottom:1px solid #e8edf2;position:sticky;top:0;z-index:20}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;color:var(--blue)}
+    .brand img{width:58px;height:58px;object-fit:contain;border-radius:50%;background:#f3f7fb;border:1px solid #e5ebf1}
+    .brand span{font-size:15px;line-height:1.25}
+    nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+    nav a{text-decoration:none;font-size:14px;font-weight:700;color:#34465a}
+    nav a:hover{color:var(--orange)}
+    .admin-btn{
+      background:var(--blue);color:#fff;border:none;padding:8px 14px;border-radius:6px;
+      font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px
+    }
+    .admin-btn:hover{background:#0d2e4d}
+    .admin-btn.active{background:var(--orange)}
+
+    /* Hero */
+    .hero{
+      background:linear-gradient(115deg,rgba(12,48,81,.96),rgba(18,61,102,.88)),var(--hero-bg, url('assets/logo-ecnf.jpg')) center/cover;
+      color:#fff;padding:76px 0
+    }
+    .hero-inner{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:42px}
+    .eyebrow{color:#ffb66d;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}
+    h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:12px 0}
+    .hero p{font-size:18px;color:#e8f0f7;max-width:620px}
+    .hero-logo{background:#fff;border-radius:18px;padding:16px;box-shadow:0 15px 45px #071d3380}
+    .hero-logo img{display:block;width:100%;height:auto;max-height:300px;object-fit:contain}
+    .btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:7px;margin:10px 8px 0 0;border:none;cursor:pointer;font-size:14px}
+    .btn.secondary{background:#fff;color:var(--blue)}
+    .btn.blue{background:var(--blue);color:#fff}
+    .btn.danger{background:var(--danger);color:#fff;padding:6px 10px;font-size:12px;margin:0}
+
+    /* Sections */
+    section{padding:65px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 34px}
+    h2{font-size:clamp(27px,4vw,36px);color:var(--blue);margin:0 0 10px}
+    .section-head p,.muted{color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .card{padding:24px;border:1px solid #e5ebf1;border-radius:12px;background:#fff;box-shadow:0 8px 24px #102c4510}
+    .symbol{font-size:28px}
+    .card h3{color:var(--blue);margin:10px 0 6px}
+
+    /* About */
+    .about{background:var(--pale)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
+    .about-logo{background:#fff;padding:20px;border-radius:14px;box-shadow:0 8px 24px #102c450d}
+    .about-logo img{width:100%;height:auto;max-height:320px;object-fit:contain;display:block}
+
+    /* Realisations Gallery */
+    .gallery-filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+    .filter-btn{
+      background:#fff;border:1px solid #d5dfe9;color:var(--blue);padding:7px 14px;border-radius:20px;
+      font-weight:700;font-size:13px;cursor:pointer
+    }
+    .filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .project-card{
+      background:#fff;border:1px solid #e5ebf1;border-radius:12px;overflow:hidden;
+      box-shadow:0 8px 24px #102c4510;display:flex;flex-direction:column;position:relative
+    }
+    .project-card img{width:100%;height:220px;object-fit:cover;display:block;background:#eef3f8}
+    .project-body{padding:16px;flex:1}
+    .badge{display:inline-block;background:#fff2e6;color:#c9630c;font-size:11px;font-weight:800;padding:3px 9px;border-radius:12px;text-transform:uppercase;margin-bottom:6px}
+    .project-body h3{margin:4px 0 6px;color:var(--blue);font-size:17px}
+    .project-body p{margin:0;color:var(--muted);font-size:14px}
+    .project-delete{position:absolute;top:10px;right:10px;display:none}
+    body.admin-mode .project-delete{display:inline-block}
+    .empty-gallery{grid-column:1/-1;text-align:center;padding:36px;background:var(--pale);border-radius:12px;color:var(--muted)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+    .contact-box{padding:26px;border-radius:12px;background:#fff;border:1px solid #e5ebf1}
+    .contact-line{padding:9px 0;border-bottom:1px solid #dfe7ef}
+    .contact-line strong{display:block;color:var(--blue)}
+
+    /* Footer */
+    footer{background:#0d2e4d;color:#eaf1f8;padding:28px 0;text-align:center}
+    footer p{margin:5px}
+    footer button{background:none;border:none;color:#9bb6d1;text-decoration:underline;cursor:pointer;font-size:13px;margin-top:8px}
+
+    /* Admin Panel Drawer / Modal */
+    .admin-bar{
+      display:none;background:#172536;color:#fff;padding:10px 0;font-size:13px;text-align:center
+    }
+    body.admin-mode .admin-bar{display:block}
+    .modal-backdrop{
+      display:none;position:fixed;inset:0;background:rgba(7,22,38,.7);z-index:100;
+      align-items:center;justify-content:center;padding:16px
+    }
+    .modal-backdrop.open{display:flex}
+    .modal{
+      background:#fff;width:min(680px,100%);max-height:90vh;overflow-y:auto;border-radius:14px;
+      padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35)
+    }
+    .modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5ebf1;padding-bottom:12px;margin-bottom:18px}
+    .modal-head h3{margin:0;color:var(--blue)}
+    .close-btn{background:none;border:none;font-size:24px;cursor:pointer;color:var(--muted)}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+    .tab-btn{background:#f0f4f8;border:none;padding:8px 14px;border-radius:6px;font-weight:700;color:var(--ink);cursor:pointer;font-size:13px}
+    .tab-btn.active{background:var(--blue);color:#fff}
+    .tab-pane{display:none}
+    .tab-pane.active{display:block}
+    .field{margin-bottom:14px}
+    .field label{display:block;font-weight:700;font-size:13px;margin-bottom:4px;color:var(--blue)}
+    .field input,.field textarea,.field select{
+      width:100%;padding:9px 11px;border:1px solid #ccd6e0;border-radius:6px;font-size:14px;font-family:inherit
+    }
+    .field small{color:var(--muted);font-size:12px;display:block;margin-top:3px}
+    .toast{
+      position:fixed;bottom:20px;right:20px;background:var(--success);color:#fff;padding:12px 18px;
+      border-radius:8px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);
+      display:none;z-index:200
+    }
+    .toast.show{display:block}
+
+    @media(max-width:850px){
+      .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr}
+      .hero-logo{max-width:360px;margin:auto}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:520px){
+      .cards,.gallery-grid{grid-template-columns:1fr}
+      .hero{padding:50px 0}
+      nav{gap:10px}
+      nav a{font-size:13px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="admin-bar">
+  <div class="wrap">
+    🔧 <strong>Mode Administrateur actif</strong> — Vous pouvez modifier le logo, les textes, les coordonnées et gérer vos photos de chantiers.
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#accueil">
+      <img class="site-logo" src="assets/logo-ecnf.jpg" alt="Logo ECNF MULTISERVICES SARL">
+      <span data-field="brandName">ECNF MULTISERVICES SARL</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#apropos">À propos</a>
+      <a href="#services">Activités</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#contact">Contact</a>
+      <button type="button" class="admin-btn" id="openAdminBtn">🔒 Admin</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow" data-field="heroEyebrow">Établissement Coulibaly Nouh et Fils</div>
+        <h1 data-field="heroTitle">ECNF MULTISERVICES SARL</h1>
+        <p data-field="heroDesc">Bienvenue sur le site de notre entreprise. Découvrez nos domaines d'activité et contactez-nous pour échanger sur vos besoins.</p>
+        <a class="btn" href="#realisations">Voir nos réalisations</a>
+        <a class="btn secondary" href="#contact">Nous contacter</a>
+      </div>
+      <div class="hero-logo">
+        <img class="site-logo" src="assets/logo-ecnf.jpg" alt="Logo officiel de l'entreprise ECNF MULTISERVICES SARL">
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="wrap about-grid">
+      <div>
+        <div class="eyebrow">Qui sommes-nous ?</div>
+        <h2 data-field="aboutTitle">Une entreprise multiservices à Korhogo</h2>
+        <p data-field="aboutP1"><strong>ECNF MULTISERVICES SARL</strong>, également présentée sous le nom « Établissement Coulibaly Nouh et Fils », est située à Dyégbè, Korhogo, en Côte d'Ivoire.</p>
+        <p data-field="aboutP2">Cette page présente les domaines d'activité indiqués par l'entreprise. Pour toute demande de renseignement ou de prestation, contactez-nous directement.</p>
+      </div>
+      <div class="about-logo">
+        <img class="site-logo" src="assets/logo-ecnf.jpg" alt="Emblème ECNF avec maison, équipement de forage et électricité">
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Nos domaines d'activité</div>
+        <h2>Nos activités</h2>
+        <p>Les domaines mis en avant par ECNF MULTISERVICES SARL.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="symbol" aria-hidden="true">💧</div><h3>Forage</h3><p>Renseignements et demandes concernant les activités de forage.</p></article>
+        <article class="card"><div class="symbol" aria-hidden="true">🏗️</div><h3>BTP</h3><p>Activités relevant du bâtiment et des travaux publics.</p></article>
+        <article class="card"><div class="symbol" aria-hidden="true">🏠</div><h3>Construction</h3><p>Renseignements sur les prestations de construction.</p></article>
+        <article class="card"><div class="symbol" aria-hidden="true">⚡</div><h3>Électricité</h3><p>Contactez l'entreprise pour vos demandes liées à l'électricité.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="realisations">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Nos chantiers</div>
+        <h2>Nos réalisations</h2>
+        <p>Découvrez nos derniers chantiers en forage, BTP, construction et électricité.</p>
+      </div>
+      <div class="gallery-filters" id="galleryFilters">
+        <button class="filter-btn active" data-filter="Tous">Tous</button>
+        <button class="filter-btn" data-filter="Forage">Forage</button>
+        <button class="filter-btn" data-filter="BTP">BTP</button>
+        <button class="filter-btn" data-filter="Construction">Construction</button>
+        <button class="filter-btn" data-filter="Électricité">Électricité</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="about" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Restons en contact</div>
+        <h2>Contactez ECNF MULTISERVICES SARL</h2>
+        <p>Nous sommes à votre disposition pour recevoir vos demandes de renseignements.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3>Nos coordonnées</h3>
+          <div class="contact-line"><strong>Adresse</strong><span data-field="address">Dyégbè, Korhogo, Côte d'Ivoire</span></div>
+          <div class="contact-line"><strong>Téléphone / WhatsApp</strong><a id="phone1Link" href="tel:+2250708404232" data-field="phone1">+225 07 08 40 42 32</a></div>
+          <div class="contact-line"><strong>Téléphone / WhatsApp</strong><a id="phone2Link" href="tel:+2250505526093" data-field="phone2">+225 05 05 52 60 93</a></div>
+          <div class="contact-line"><strong>E-mail</strong><a id="emailLink" href="mailto:ecnf.2026multiservices@hotmail.com" data-field="email">ecnf.2026multiservices@hotmail.com</a></div>
+        </div>
+        <div class="contact-box">
+          <h3>Écrivez-nous sur WhatsApp</h3>
+          <p>Choisissez le numéro que vous souhaitez contacter.</p>
+          <a class="btn" id="wa1Link" target="_blank" rel="noopener" href="https://wa.me/2250708404232">WhatsApp – 07 08 40 42 32</a><br>
+          <a class="btn" id="wa2Link" target="_blank" rel="noopener" href="https://wa.me/2250505526093">WhatsApp – 05 05 52 60 93</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong data-field="brandName">ECNF MULTISERVICES SARL</strong> — <span data-field="heroEyebrow">Établissement Coulibaly Nouh et Fils</span></p>
+    <p data-field="address">Dyégbè, Korhogo, Côte d'Ivoire</p>
+    <p>© <span id="year"></span> ECNF MULTISERVICES SARL. Tous droits réservés.</p>
+    <button type="button" id="footerAdminBtn">Espace Administrateur</button>
+  </div>
+</footer>
+
+<!-- Modal Connexion Admin -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-head">
+      <h3>Connexion Administrateur</h3>
+      <button type="button" class="close-btn" data-close="loginModal">&times;</button>
+    </div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="adminPin">Code PIN Administrateur</label>
+        <input type="password" id="adminPin" placeholder="Entrez votre code PIN" required>
+        <small>Code par défaut : <strong>1234</strong> (modifiable dans l'onglet Sécurité)</small>
+      </div>
+      <button type="submit" class="btn blue" style="width:100%;margin:0">Se connecter</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Tableau de bord Admin -->
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Administration ECNF MULTISERVICES</h3>
+      <button type="button" class="close-btn" data-close="adminModal">&times;</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-chantiers">📸 Chantiers</button>
+      <button class="tab-btn" data-tab="tab-logo">🖼️ Logo</button>
+      <button class="tab-btn" data-tab="tab-textes">✏️ Textes & Contact</button>
+      <button class="tab-btn" data-tab="tab-secu">⚙️ Sécurité & Sauvegarde</button>
+    </div>
+
+    <!-- Onglet Chantiers -->
+    <div class="tab-pane active" id="tab-chantiers">
+      <form id="addProjectForm">
+        <div class="field">
+          <label for="projTitle">Titre du chantier *</label>
+          <input type="text" id="projTitle" placeholder="Ex : Forage hydraulique à Korhogo" required>
+        </div>
+        <div class="field">
+          <label for="projCategory">Catégorie *</label>
+          <select id="projCategory" required>
+            <option value="Forage">Forage</option>
+            <option value="BTP">BTP</option>
+            <option value="Construction">Construction</option>
+            <option value="Électricité">Électricité</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="projDesc">Description / Lieu</label>
+          <textarea id="projDesc" rows="2" placeholder="Ex : Installation complète réalisée en 2026 à Dyégbè."></textarea>
+        </div>
+        <div class="field">
+          <label for="projImageFile">Photo du chantier (depuis votre téléphone / PC)</label>
+          <input type="file" id="projImageFile" accept="image/*">
+          <small>L'image sera enregistrée dans votre navigateur (pensez à utiliser des photos légères).</small>
+        </div>
+        <button type="submit" class="btn">Ajouter cette réalisation</button>
+      </form>
+    </div>
+
+    <!-- Onglet Logo -->
+    <div class="tab-pane" id="tab-logo">
+      <div class="field">
+        <label for="logoFileInput">Choisir un nouveau logo</label>
+        <input type="file" id="logoFileInput" accept="image/*">
+        <small>Le logo sera mis à jour instantanément partout sur le site (menu, accueil, à propos).</small>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--pale);border-radius:8px">
+        <img id="logoPreview" class="site-logo" src="assets/logo-ecnf.jpg" alt="Aperçu logo" style="max-height:140px;object-fit:contain">
+      </div>
+      <button type="button" class="btn blue" id="resetLogoBtn" style="margin-top:14px">Revenir au logo d'origine</button>
+    </div>
+
+    <!-- Onglet Textes -->
+    <div class="tab-pane" id="tab-textes">
+      <form id="editTextsForm">
+        <div class="field">
+          <label>Nom de l'entreprise</label>
+          <input type="text" name="brandName">
+        </div>
+        <div class="field">
+          <label>Sous-titre (Établissement)</label>
+          <input type="text" name="heroEyebrow">
+        </div>
+        <div class="field">
+          <label>Texte de bienvenue (Accueil)</label>
+          <textarea name="heroDesc" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label>Titre section À propos</label>
+          <input type="text" name="aboutTitle">
+        </div>
+        <div class="field">
+          <label>Adresse</label>
+          <input type="text" name="address">
+        </div>
+        <div class="field">
+          <label>Téléphone / WhatsApp 1</label>
+          <input type="text" name="phone1">
+        </div>
+        <div class="field">
+          <label>Téléphone / WhatsApp 2</label>
+          <input type="text" name="phone2">
+        </div>
+        <div class="field">
+          <label>E-mail</label>
+          <input type="email" name="email">
+        </div>
+        <button type="submit" class="btn">Enregistrer les modifications</button>
+      </form>
+    </div>
+
+    <!-- Onglet Sécurité -->
+    <div class="tab-pane" id="tab-secu">
+      <form id="changePinForm" style="margin-bottom:20px">
+        <div class="field">
+          <label for="newPin">Nouveau code PIN Administrateur</label>
+          <input type="password" id="newPin" minlength="4" placeholder="Minimum 4 caractères" required>
+        </div>
+        <button type="submit" class="btn blue">Mettre à jour le code PIN</button>
+      </form>
+      <hr style="border:none;border-top:1px solid #e5ebf1;margin:18px 0">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn blue" id="exportDataBtn">Exporter mes données (JSON)</button>
+        <button type="button" class="btn danger" id="resetAllBtn" style="padding:12px 16px;font-size:13px">Tout réinitialiser</button>
+        <button type="button" class="btn secondary" id="logoutBtn" style="border:1px solid #ccd6e0">Se déconnecter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Modifications enregistrées !</div>
+
+<script>
+  const STORAGE_KEY = 'ecnf_site_data_v1';
+  const DEFAULT_DATA = {
+    pin: '1234',
+    logo: 'assets/logo-ecnf.jpg',
+    fields: {
+      brandName: 'ECNF MULTISERVICES SARL',
+      heroEyebrow: 'Établissement Coulibaly Nouh et Fils',
+      heroTitle: 'ECNF MULTISERVICES SARL',
+      heroDesc: 'Bienvenue sur le site de notre entreprise. Découvrez nos domaines d\'activité et contactez-nous pour échanger sur vos besoins.',
+      aboutTitle: 'Une entreprise multiservices à Korhogo',
+      aboutP1: 'ECNF MULTISERVICES SARL, également présentée sous le nom « Établissement Coulibaly Nouh et Fils », est située à Dyégbè, Korhogo, en Côte d\'Ivoire.',
+      aboutP2: 'Cette page présente les domaines d\'activité indiqués par l\'entreprise. Pour toute demande de renseignement ou de prestation, contactez-nous directement.',
+      address: 'Dyégbè, Korhogo, Côte d\'Ivoire',
+      phone1: '+225 07 08 40 42 32',
+      phone2: '+225 05 05 52 60 93',
+      email: 'ecnf.2026multiservices@hotmail.com'
+    },
+    projects: [
+      {
+        id: 'p1',
+        title: 'Exemple : Chantier de forage',
+        category: 'Forage',
+        desc: 'Ajoutez vos propres photos de chantier depuis le bouton « Admin » en haut de la page.',
+        image: 'assets/logo-ecnf.jpg'
+      }
+    ]
+  };
+
+  let state = loadState();
+  let isAdmin = false;
+  let activeFilter = 'Tous';
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!saved) return structuredClone(DEFAULT_DATA);
+      return {
+        ...structuredClone(DEFAULT_DATA),
+        ...saved,
+        fields: { ...DEFAULT_DATA.fields, ...(saved.fields || {}) }
+      };
+    } catch {
+      return structuredClone(DEFAULT_DATA);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      alert('Espace de stockage plein : essayez une image plus légère.');
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function cleanPhone(p) {
+    return (p || '').replace(/[^\d]/g, '');
+  }
+
+  function renderSite() {
+    document.querySelectorAll('.site-logo').forEach(img => { img.src = state.logo; });
+    document.documentElement.style.setProperty('--hero-bg', `url('${state.logo}')`);
+
+    document.querySelectorAll('[data-field]').forEach(el => {
+      const key = el.dataset.field;
+      if (state.fields[key] !== undefined) el.textContent = state.fields[key];
+    });
+
+    const p1 = cleanPhone(state.fields.phone1);
+    const p2 = cleanPhone(state.fields.phone2);
+    document.getElementById('phone1Link').href = 'tel:+' + p1;
+    document.getElementById('phone2Link').href = 'tel:+' + p2;
+    document.getElementById('wa1Link').href = 'https://wa.me/' + p1;
+    document.getElementById('wa1Link').textContent = 'WhatsApp – ' + state.fields.phone1;
+    document.getElementById('wa2Link').href = 'https://wa.me/' + p2;
+    document.getElementById('wa2Link').textContent = 'WhatsApp – ' + state.fields.phone2;
+    document.getElementById('emailLink').href = 'mailto:' + state.fields.email;
+
+    const form = document.getElementById('editTextsForm');
+    Object.keys(state.fields).forEach(k => {
+      if (form.elements[k]) form.elements[k].value = state.fields[k];
+    });
+
+    renderGallery();
+  }
+
+  function renderGallery() {
+    const grid = document.getElementById('galleryGrid');
+    const items = activeFilter === 'Tous'
+      ? state.projects
+      : state.projects.filter(p => p.category === activeFilter);
+
+    if (!items.length) {
+      grid.innerHTML = '<div class="empty-gallery">Aucune réalisation dans cette catégorie pour le moment.</div>';
+      return;
+    }
+
+    grid.innerHTML = items.map(p => `
+      <article class="project-card">
+        <button class="btn danger project-delete" onclick="deleteProject('${p.id}')" title="Supprimer">✕ Supprimer</button>
+        <img src="${p.image || state.logo}" alt="${escapeHtml(p.title)}">
+        <div class="project-body">
+          <span class="badge">${escapeHtml(p.category)}</span>
+          <h3>${escapeHtml(p.title)}</h3>
+          <p>${escapeHtml(p.desc || '')}</p>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  window.deleteProject = function(id) {
+    if (!confirm('Supprimer cette réalisation ?')) return;
+    state.projects = state.projects.filter(p => p.id !== id);
+    saveState();
+    renderGallery();
+    showToast('Réalisation supprimée');
+  };
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      renderGallery();
+    });
+  });
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => closeModal(btn.dataset.close));
+  });
+
+  function triggerAdmin() {
+    if (isAdmin) openModal('adminModal');
+    else openModal('loginModal');
+  }
+  document.getElementById('openAdminBtn').addEventListener('click', triggerAdmin);
+  document.getElementById('footerAdminBtn').addEventListener('click', triggerAdmin);
+
+  document.getElementById('loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const entered = document.getElementById('adminPin').value;
+    if (entered === state.pin) {
+      isAdmin = true;
+      document.body.classList.add('admin-mode');
+      document.getElementById('openAdminBtn').classList.add('active');
+      document.getElementById('openAdminBtn').textContent = '⚙️ Gérer';
+      document.getElementById('adminPin').value = '';
+      closeModal('loginModal');
+      openModal('adminModal');
+      showToast('Connecté en tant qu\'administrateur');
+    } else {
+      alert('Code PIN incorrect.');
+    }
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    isAdmin = false;
+    document.body.classList.remove('admin-mode');
+    document.getElementById('openAdminBtn').classList.remove('active');
+    document.getElementById('openAdminBtn').textContent = '🔒 Admin';
+    closeModal('adminModal');
+    showToast('Déconnecté');
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById('addProjectForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const title = document.getElementById('projTitle').value.trim();
+    const category = document.getElementById('projCategory').value;
+    const desc = document.getElementById('projDesc').value.trim();
+    const fileInput = document.getElementById('projImageFile');
+
+    let image = state.logo;
+    if (fileInput.files[0]) {
+      image = await readFileAsDataUrl(fileInput.files[0]);
+    }
+
+    state.projects.unshift({
+      id: 'p_' + Date.now(),
+      title, category, desc, image
+    });
+    saveState();
+    renderGallery();
+    e.target.reset();
+    showToast('Réalisation ajoutée !');
+  });
+
+  document.getElementById('logoFileInput').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    state.logo = await readFileAsDataUrl(file);
+    saveState();
+    renderSite();
+    showToast('Logo mis à jour !');
+  });
+
+  document.getElementById('resetLogoBtn').addEventListener('click', () => {
+    state.logo = DEFAULT_DATA.logo;
+    saveState();
+    renderSite();
+    showToast('Logo d\'origine restauré');
+  });
+
+  document.getElementById('editTextsForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    for (const [k, v] of fd.entries()) {
+      state.fields[k] = v;
+    }
+    saveState();
+    renderSite();
+    showToast('Textes enregistrés !');
+  });
+
+  document.getElementById('changePinForm').addEventListener('submit', e => {
+    e.preventDefault();
+    state.pin = document.getElementById('newPin').value;
+    saveState();
+    e.target.reset();
+    showToast('Code PIN mis à jour !');
+  });
+
+  document.getElementById('exportDataBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ecnf-sauvegarde.json';
+    a.click();
+  });
+
+  document.getElementById('resetAllBtn').addEventListener('click', () => {
+    if (!confirm('Voulez-vous vraiment réinitialiser tout le site ?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = structuredClone(DEFAULT_DATA);
+    renderSite();
+    showToast('Site réinitialisé');
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  renderSite();
+</script>
+</body>
+</html>
